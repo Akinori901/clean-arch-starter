@@ -111,7 +111,8 @@ jobs:
       # 「entity が DB ドライバを import していないか」は専用ツールが要る。
       - name: 層の依存方向を検証（go-arch-lint）
         run: |
-          go install github.com/fe3dback/go-arch-lint@latest
+          # v1.19.2 以降は Go 1.26 必須。CI の Go（1.25）に合わせて固定する
+          go install github.com/fe3dback/go-arch-lint@v1.19.1
           "$(go env GOPATH)/bin/go-arch-lint" check
 
       # go-arch-lint が見るのは import だけ。

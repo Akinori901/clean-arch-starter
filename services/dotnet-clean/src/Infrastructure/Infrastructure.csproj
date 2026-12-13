@@ -36,6 +36,12 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.11" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.11" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.11" />
+    <!--
+      推移依存（MySql.EntityFrameworkCore 経由）で入る 10.0.2 に高深刻度の脆弱性
+      (GHSA-jhxf-6qff-p2jg) があり、NU1903 で restore が落ちる。修正版へ直接引き上げる。
+      上流が 10.0.16 以上を要求するようになったら外してよい。
+    -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
 </Project>
